@@ -315,21 +315,25 @@ func GetBook(ASIN string, slice []KindleBook) KindleBook {
 	return KindleBook{}
 }
 
-func MakeBook(item entity.Item, maxPrice float64) KindleBook {
+func MakeBook(item entity.Item, base KindleBook) KindleBook {
+	price := (*item.OffersV2.Listings)[0].Price.Money.Amount
+
+	createdAt := base.CreatedAt
+	if createdAt.IsZero() {
+		createdAt = time.Now()
+	}
+
 	book := KindleBook{
 		ASIN:         item.ASIN,
 		Title:        item.ItemInfo.Title.DisplayValue,
-		CurrentPrice: (*item.OffersV2.Listings)[0].Price.Money.Amount,
-		MaxPrice:     (*item.OffersV2.Listings)[0].Price.Money.Amount,
+		CurrentPrice: price,
+		MaxPrice:     max(base.MaxPrice, price),
 		URL:          item.DetailPageURL,
+		CreatedAt:    createdAt,
 	}
 
 	if item.ItemInfo.ProductInfo.ReleaseDate != nil {
 		book.ReleaseDate = item.ItemInfo.ProductInfo.ReleaseDate.DisplayValue
-	}
-
-	if maxPrice > 0 {
-		book.MaxPrice = maxPrice
 	}
 
 	return book

@@ -229,12 +229,10 @@ URL: %s`),
 			continue
 		}
 
-		maxPrice := max(book.MaxPrice, (*item.OffersV2.Listings)[0].Price.Money.Amount)
-
-		if conditions := extractSaleConditions(item, maxPrice, checkerConfigs); len(conditions) > 0 {
+		updatedBook := utils.MakeBook(item, book)
+		if conditions := extractSaleConditions(item, updatedBook.MaxPrice, checkerConfigs); len(conditions) > 0 {
 			utils.LogAndNotify(formatSlackMessage(item, conditions), true)
 		} else {
-			updatedBook := utils.MakeBook(item, maxPrice)
 			if priceChangeMsg := checkPriceChange(book, updatedBook, checkerConfigs); priceChangeMsg != "" {
 				utils.LogAndNotify(priceChangeMsg, true)
 			}

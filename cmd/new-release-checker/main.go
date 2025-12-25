@@ -288,7 +288,7 @@ ASIN: %s
 			item.DetailPageURL,
 		), true)
 
-		b := utils.MakeBook(item, 0)
+		b := utils.MakeBook(item, notifiedMap[item.ASIN])
 		notifiedMap[item.ASIN] = b
 		upcomingMap[item.ASIN] = b
 	}

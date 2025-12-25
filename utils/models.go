@@ -1,6 +1,8 @@
 package utils
 
 import (
+	"time"
+
 	"github.com/goark/pa-api/entity"
 )
 
@@ -78,6 +80,7 @@ type KindleBook struct {
 	CurrentPrice float64     `json:"CurrentPrice"`
 	MaxPrice     float64     `json:"MaxPrice"`
 	URL          string      `json:"URL"`
+	CreatedAt    time.Time   `json:"CreatedAt"`
 }
 
 type GistFileContent struct {

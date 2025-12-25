@@ -174,7 +174,7 @@ URL: %s`),
 			)
 		}
 
-		*book = utils.MakeBook(item, 0)
+		*book = utils.MakeBook(item, *book)
 		if err := savePaperBooksAndUpdateGist(cfg, books, checkerConfigs); err != nil {
 			return err
 		}
@@ -196,7 +196,7 @@ URL: %s`),
 		}
 
 		upcomingMap := make(map[string]utils.KindleBook)
-		b := utils.MakeBook(*kindleItem, book.MaxPrice)
+		b := utils.MakeBook(*kindleItem, notifiedMap[kindleItem.ASIN])
 		notifiedMap[kindleItem.ASIN] = b
 		upcomingMap[kindleItem.ASIN] = b
 
