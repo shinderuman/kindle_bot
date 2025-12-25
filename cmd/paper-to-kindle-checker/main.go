@@ -263,7 +263,7 @@ func formatSlackMessage(paper utils.KindleBook, kindle entity.Item) string {
 		kindle.ItemInfo.Title.DisplayValue,
 		paper.CurrentPrice,
 		paper.URL,
-		(*kindle.Offers.Listings)[0].Price.Amount,
+		(*kindle.OffersV2.Listings)[0].Price.Money.Amount,
 		kindle.DetailPageURL,
 	)
 }

@@ -1,6 +1,6 @@
 module kindle_bot
 
-go 1.23.5
+go 1.25
 
 require (
 	github.com/aws/aws-lambda-go v1.47.0
@@ -10,7 +10,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.79.3
 	github.com/aws/aws-sdk-go-v2/service/ssm v1.59.0
 	github.com/goark/errs v1.3.2
-	github.com/goark/pa-api v0.12.7
+	github.com/goark/pa-api v0.15.0
 	github.com/mattn/go-mastodon v0.0.9
 	github.com/slack-go/slack v0.16.0
 )
@@ -31,7 +31,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.30.1 // indirect
 	github.com/aws/aws-sdk-go-v2/service/sts v1.33.19 // indirect
 	github.com/aws/smithy-go v1.22.4 // indirect
-	github.com/goark/fetch v0.4.1 // indirect
+	github.com/goark/fetch v0.4.2 // indirect
 	github.com/google/go-cmp v0.6.0 // indirect
 	github.com/gorilla/websocket v1.5.1 // indirect
 	github.com/tomnomnom/linkheader v0.0.0-20180905144013-02ca5825eb80 // indirect

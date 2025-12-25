@@ -319,8 +319,8 @@ func MakeBook(item entity.Item, maxPrice float64) KindleBook {
 	book := KindleBook{
 		ASIN:         item.ASIN,
 		Title:        item.ItemInfo.Title.DisplayValue,
-		CurrentPrice: (*item.Offers.Listings)[0].Price.Amount,
-		MaxPrice:     (*item.Offers.Listings)[0].Price.Amount,
+		CurrentPrice: (*item.OffersV2.Listings)[0].Price.Money.Amount,
+		MaxPrice:     (*item.OffersV2.Listings)[0].Price.Money.Amount,
 		URL:          item.DetailPageURL,
 	}
 
@@ -339,7 +339,7 @@ func GetItems(cfg aws.Config, client paapi5.Client, asinChunk []string, initialR
 	q := query.NewGetItems(client.Marketplace(), client.PartnerTag(), client.PartnerType()).
 		ASINs(asinChunk).
 		EnableItemInfo().
-		EnableOffers()
+		EnableOffersV2()
 
 	body, err := requestWithBackoff(cfg, client, q, retryCount, initialRetrySeconds)
 	if err != nil {
@@ -362,7 +362,7 @@ func CreateSearchQuery(client paapi5.Client, searchKey query.RequestFilter, sear
 		Request(query.BrowseNodeID, "2293143051").
 		Request(query.MinPrice, 22100).
 		EnableItemInfo().
-		EnableOffers()
+		EnableOffersV2()
 
 	if maxPrice > 0 {
 		q = q.Request(query.MaxPrice, maxPrice)

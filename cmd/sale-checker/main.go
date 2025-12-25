@@ -216,7 +216,7 @@ URL: %s`),
 
 		book := utils.GetBook(item.ASIN, segmentBooks)
 
-		if item.Offers == nil || item.Offers.Listings == nil || len(*item.Offers.Listings) == 0 || (*item.Offers.Listings)[0].Price == nil {
+		if item.OffersV2 == nil || item.OffersV2.Listings == nil || len(*item.OffersV2.Listings) == 0 {
 			utils.AlertToSlack(fmt.Errorf(strings.TrimSpace(`
 price information not available for item.
 ASIN: %s
@@ -229,7 +229,7 @@ URL: %s`),
 			continue
 		}
 
-		maxPrice := max(book.MaxPrice, (*item.Offers.Listings)[0].Price.Amount)
+		maxPrice := max(book.MaxPrice, (*item.OffersV2.Listings)[0].Price.Money.Amount)
 
 		if conditions := extractSaleConditions(item, maxPrice, checkerConfigs); len(conditions) > 0 {
 			utils.LogAndNotify(formatSlackMessage(item, conditions), true)
@@ -276,8 +276,8 @@ Response count: %d`),
 }
 
 func extractSaleConditions(item entity.Item, maxPrice float64, checkerConfigs *utils.CheckerConfigs) []string {
-	currentPrice := (*item.Offers.Listings)[0].Price.Amount
-	loyaltyPoints := (*item.Offers.Listings)[0].LoyaltyPoints.Points
+	currentPrice := (*item.OffersV2.Listings)[0].Price.Money.Amount
+	loyaltyPoints := (*item.OffersV2.Listings)[0].LoyaltyPoints.Points
 
 	var conditions []string
 	if priceDiff := maxPrice - currentPrice; priceDiff >= float64(checkerConfigs.SaleChecker.SaleThreshold) {
