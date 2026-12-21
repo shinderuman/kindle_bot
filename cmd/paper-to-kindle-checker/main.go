@@ -102,7 +102,7 @@ func organizeBookList(cfg aws.Config, checkerConfigs *utils.CheckerConfigs) erro
 		return fmt.Errorf("failed to save books to S3: %w", err)
 	}
 
-	if err := utils.UpdateBookGist(checkerConfigs.PaperToKindleChecker.GistID, checkerConfigs.PaperToKindleChecker.GistFilename, books); err != nil {
+	if err := utils.UpdateBookGist(checkerConfigs.PaperToKindleChecker.GistID, checkerConfigs.PaperToKindleChecker.GistFilename, books, false); err != nil {
 		return fmt.Errorf("failed to update gist: %w", err)
 	}
 
@@ -248,7 +248,7 @@ func savePaperBooksAndUpdateGist(cfg aws.Config, books []utils.KindleBook, check
 		return err
 	}
 
-	if err := utils.UpdateBookGist(checkerConfigs.PaperToKindleChecker.GistID, checkerConfigs.PaperToKindleChecker.GistFilename, books); err != nil {
+	if err := utils.UpdateBookGist(checkerConfigs.PaperToKindleChecker.GistID, checkerConfigs.PaperToKindleChecker.GistFilename, books, false); err != nil {
 		return fmt.Errorf("failed to update gist: %w", err)
 	}
 

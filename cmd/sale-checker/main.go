@@ -94,7 +94,7 @@ func process() error {
 		return fmt.Errorf("failed to save unprocessed ASINs: %w", err)
 	}
 
-	if err := utils.UpdateBookGist(checkerConfigs.SaleChecker.GistID, checkerConfigs.SaleChecker.GistFilename, updatedBooks); err != nil {
+	if err := utils.UpdateBookGist(checkerConfigs.SaleChecker.GistID, checkerConfigs.SaleChecker.GistFilename, updatedBooks, true); err != nil {
 		return fmt.Errorf("error update gist: %s", err)
 	}
 
@@ -132,7 +132,7 @@ func organizeBookList(cfg aws.Config, checkerConfigs *utils.CheckerConfigs) erro
 		return fmt.Errorf("failed to save books to S3: %w", err)
 	}
 
-	if err := utils.UpdateBookGist(checkerConfigs.SaleChecker.GistID, checkerConfigs.SaleChecker.GistFilename, books); err != nil {
+	if err := utils.UpdateBookGist(checkerConfigs.SaleChecker.GistID, checkerConfigs.SaleChecker.GistFilename, books, true); err != nil {
 		return fmt.Errorf("failed to update gist: %w", err)
 	}
 

@@ -656,14 +656,18 @@ func UpdateGist(gistID, filename, markdown string) error {
 	return nil
 }
 
-func UpdateBookGist(gistID, filename string, books []KindleBook) error {
+func UpdateBookGist(gistID, filename string, books []KindleBook, includeCreatedAt bool) error {
 	var lines []string
 	for _, book := range books {
 		title := book.Title
 		if strings.Contains(title, "モンスターコミックス") {
 			title = title + " 👹"
 		}
-		lines = append(lines, fmt.Sprintf("* [[%s]%s (%.0f円)](%s)", book.ReleaseDate.Format("2006-01-02"), title, book.CurrentPrice, book.URL))
+		linkTitle := ""
+		if includeCreatedAt && !book.CreatedAt.IsZero() {
+			linkTitle = fmt.Sprintf(` "created_at=%s"`, book.CreatedAt.In(time.FixedZone("JST", 9*60*60)).Format("2006-01-02"))
+		}
+		lines = append(lines, fmt.Sprintf("* [[%s]%s (%.0f円)](%s%s)", book.ReleaseDate.Format("2006-01-02"), title, book.CurrentPrice, book.URL, linkTitle))
 	}
 
 	markdown := fmt.Sprintf("## 合計 %d冊\n%s", len(books), strings.Join(lines, "\n"))
